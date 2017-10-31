@@ -34,4 +34,6 @@ _Note: You must configure your hosts file to point `site.dev` to `10.10.10.10` b
 
 Vagrant has a plugin for updating your hosts file. Unfortunately, in Apollo this won't work as it only adds the entry for `http://apollo` as we have an automatic lookup to a corresponding folder name.
 
-[Dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html) is an excellent alternative option here; it can be configured to route all `{site}.dev` traffic to this Vagrant box - a full guide to setting up Dnsmasq can be [found here](https://github.com/jamesmorrison/apollo/wiki/Setting-up-Dnsmasq-for-Apollo)
+[Dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html) is an excellent alternative option here; it can be configured to route all `{site}.dev` traffic to this Vagrant box.
+
+[Setting up Dnsmasq for Apollo](https://github.com/jamesmorrison/apollo/wiki/Setting-up-Dnsmasq)
