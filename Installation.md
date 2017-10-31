@@ -9,7 +9,7 @@ Before you begin, you'll need to install:
 
 You'll need to [download Vagrant here](https://www.vagrantup.com/downloads.html) and run the setup process.
 
-### VMware / VirtualBox Setup
+### VMware / VirtualBox Setup
 
 Per the [Vagrant documentation](https://www.vagrantup.com/docs/providers/), using VMware is better than VirtualBox - `If you are using Vagrant for any real work, VMware providers are recommended since they're well supported and generally more stable and performant than VirtualBox.`
 
