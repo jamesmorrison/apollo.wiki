@@ -21,7 +21,7 @@ Note: You must configure your hosts file to point site.dev to 10.10.10.10 so tha
 
 Alternatively you can setup Dnsmasq to automatically route all requests to a certain TLD to Apollo: [Dnsmasq](http://www.thekelleys.org.uk/dnsmasq/docs/setup.html)
 
-[Setting up Dnsmasq for Apollo](https://github.com/jamesmorrison/apollo/wiki/Setting-up-Dnsmasq-for-Apollo)
+[Setting up Dnsmasq for Apollo](https://github.com/jamesmorrison/apollo/wiki/Setting-up-Dnsmasq)
 
 ## Other Notes
 
