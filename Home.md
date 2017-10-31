@@ -5,7 +5,7 @@ Apollo is designed to quickly and effortlessly run any PHP / HTML application lo
 # Features
 
 * Nginx (1.10.0)
-* PHP 7.0 (7.0.15)
+* PHP 7.0 (7.0.22)
 * MySQL (5.7)
 * [Mailcatcher](#mailcatcher)
 * [WP CLI ](https://wp-cli.org/)
