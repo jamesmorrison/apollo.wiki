@@ -12,7 +12,9 @@ Apollo is designed to quickly and effortlessly run any PHP / HTML application lo
 
 # Installation
 
-The latest installation guide can be found here: [Apollo Installation Guide](https://github.com/jamesmorrison/apollo/wiki/Installation)
+The installation guide can be found here: [Apollo Installation Guide](https://github.com/jamesmorrison/apollo/wiki/Installation)
+
+Optionally, you can setup Dnsmasq to forward traffic to Apollo, this can be found here: [Setting up Dnsmasq](https://github.com/jamesmorrison/apollo/wiki/Setting-up-Dnsmasq)
 
 # Usage
 
