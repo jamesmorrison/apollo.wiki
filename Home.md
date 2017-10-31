@@ -1,38 +1,75 @@
 # Apollo
 
-Apollo is a Vagrant box built around WordPress Development.
+Apollo is designed to quickly and effortlessly run any PHP / HTML application locally - specifically Apollo was designed for WordPress development.
 
-This being said, Apollo is designed to quickly and effortlessly run any PHP / HTML application locally.
+# Features
 
-## Installation
+* Nginx (1.10.0)
+* PHP 7.0 (7.0.15)
+* MySQL (5.7)
+* [Mailcatcher](#mailcatcher)
+* [WP CLI ](https://wp-cli.org/)
+
+# Installation
 
 The latest installation guide can be found here: [Apollo Installation Guide](https://github.com/jamesmorrison/apollo/wiki/Installation)
 
-If you are experienced with vagrant, all you need from this repo is the VagrantFile, and the .config directory.
+# Usage
 
-## Usage
-Once the installation is complete, you'll see a sites folder has been created in the Apollo directory.
+Once the installation is complete, you'll see a `sites` folder has been created in the `apollo` directory. Within this `sites` directory, you'll see 2 folders: `000-default` and `000-template`.
 
-To create a site, add a new folder here using the full domain, including the top level domain. For Example 'site.dev'.
+`000-default`
 
-Any files in this directory will be available from http://site.dev. The application will automatically execute PHP applications you access through the URL. All other assets will be provided raw to the browser.
+This directory contains a simple HTML file; this is the "fallback" used if you attempt to navigate to a URL on Apollo that hasn't been configured correctly. Assuming you haven't changed the primary IP, going to http://10.10.10.10 will show you this file.
 
-Note: You must configure your hosts file to point site.dev to 10.10.10.10 so that the request successfully reaches Apollo. Documentation for this can be found here: [Windows](https://support.rackspace.com/how-to/modify-your-hosts-file/) [Unix](https://www.weg.ucar.edu/documentation/hostfile-unix.html)
+`000-template`
 
-Alternatively you can setup Dnsmasq to automatically route all requests to a certain TLD to Apollo: [Dnsmasq](http://www.thekelleys.org.uk/dnsmasq/docs/setup.html)
+You should see a copy of WordPress core here, including a `wp-config.php` file that is setup to work with Apollo. All you need to do with the `wp-config.php` file is change the `DB_NAME` and optionally, enable the multisite section if required.
 
-[Setting up Dnsmasq for Apollo](https://github.com/jamesmorrison/apollo/wiki/Setting-up-Dnsmasq)
+## Creating a new site
+
+To create a site, duplicate the `000-template` folder and rename to the domain you'd like to access the site with e.g. `site.dev` 
+
+Requests passed to Apollo will look for a corresponding folder - i.e. if you create a folder called `site.dev` you would load this folder using http://site.dev; a request to http://bob.dev will look for a folder called `bob.dev` etc.
+
+## Multisite support
+
+Sub-domain WordPress multisite setups are fully supported out the box; requests to sub-domains are mapped to the parent folder. e.g. assuming you've created your `site.dev` folder; a request to http://sub.site.dev will load content from the `site.dev` folder.
+
+Sub directory setups are also fully supported, including specific rewrite rules in the default Nginx configuration to handle rewrites for `wp-*` files to look in the parent folder. e.g. a request to http://site.dev/sub/wp-includes/file.css will load from http://site.dev/wp-includes/file.css if the file does not exist.
+
+## Hosts
+
+You will need to update your hosts file for each site you add, or (more conveniently) use [Dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html) to automate this - e.g. point all `.dev` domains to Apollo.
+
+A guide to setting up Dnsmasq for Aoollo can be found here: [Dnsmasq For Apollo](https://github.com/jamesmorrison/apollo/wiki/Installation)
 
 ## Other Notes
 
+### Restarting system services
+
+Every time you run `vagrant up`, 3 system services are restarted through inline scripts. These are **Nginx**, **MySQL** and **PHP-FPM**. If you find that a process has stopped working, you can restart these by running `vagrant up`, **even when the box is running**.
+
+### Mailcatcher
+
+[Mailcatcher](https://mailcatcher.me/) (as the name suggests) "catches" all email sent through Apollo. You can access this through port 1080 on any URL configured to point to Apollo (maybe just use http://10.10.10.10:1080 for simplicity).
+
+This is automatic and starts every time Apollo is booted through `vagrant up`.
+
 ### HTTPS
+
 Apollo has full support for HTTPS, however the certificate is not signed by a valid root certificate. This means that all sites you host locally will show as a security exception in your browser. Simply accepting this security exception will allow you to use https with your local sites with no issues.
 
-### Multiple TDL's
-Apollo supports all single level TLD's out the box, as long as the DNS resolves to the Vagrant box.
-Only the .co.uk multi-level TLD is supported out the box, however others can be added upon request (raise an issue here: [https://github.com/jamesmorrison/apollo/issues](Issues))
+### Multiple TLD's
 
-## Advanced Notes
+Apollo supports all single level top level domains (TLD's) out the box (e.g. `.dev` / `.test` / `.local` etc.), as long as the DNS resolves to the Vagrant box. See the above guide for setting up Dnsmasq - change `.dev` to your custom extension as required.
+
+Only the .co.uk multi-level TLD is supported out the box, however others can be added upon request - please raise an issue [here](https://github.com/jamesmorrison/apollo/issues/new)
 
 ### Multiple local instances of Apollo
-As Apollo can support any TLD, its easy to have multiple Apollo instances on your system simultaneously. If you wish to have two instances up at the same time, simply change the IP in the VagrantFile. As long as the correct domain resolves to the correct IP, the Apollo instances will work seamlessly together.
+
+As Apollo can support any TLD, it's possible to have multiple Apollo instances running on your system simultaneously.
+
+If you wish to have multiple instances running, you'll need to change the IP in the VagrantFile for the second (or subsequent) instance.
+
+As long as the correct domain resolves to the correct IP, the Apollo instances will work seamlessly together.
