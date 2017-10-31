@@ -32,8 +32,6 @@ _Note: You must configure your hosts file to point `site.dev` to `10.10.10.10` b
 
 ## Configuring Hosts
 
-Vagrant has a plugin for updating your hosts file. This is a good option for simple sites, but this won't work without manual additions for sub-domains, for example where you're running WordPress Multisite.
+Vagrant has a plugin for updating your hosts file. Unfortunately, in Apollo this won't work as it only adds the entry for `http://apollo` as we have an automatic lookup to a corresponding folder name.
 
-[Dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html) is an excellent alternative option here; it can be configured to route all `{site}.dev` traffic to this Vagrant box.
-
-[This guide](https://passingcuriosity.com/2013/dnsmasq-dev-osx/) outlines the necessary steps to configure Dnsmasq. The **only** key change is that the line `address=/dev/127.0.0.1` that needs to be added to `/usr/local/etc/dnsmasq.conf` should be changed to `address=/.dev/10.10.10.10` - this is the IP for Apollo.
+[Dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html) is an excellent alternative option here; it can be configured to route all `{site}.dev` traffic to this Vagrant box - a full guide to setting up Dnsmasq can be [found here](https://github.com/jamesmorrison/apollo/wiki/Setting-up-Dnsmasq-for-Apollo)
