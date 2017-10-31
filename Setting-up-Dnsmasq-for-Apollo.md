@@ -6,13 +6,13 @@ If these assumptions are incorrect, you'll need to adjust values accordingly.
 
 ## Is Dnsmasq Installed?
 
-To check if you have Dnsmasq installed, in Terminal enter this command `dnsmasq -v` - if you get a message saying a version e.g. `Dnsmasq version 2.76` skip to the [configuring Dnsmasq](#) section.
+To check if you have Dnsmasq installed, in Terminal enter this command `dnsmasq -v` - if you get a message saying a version e.g. `Dnsmasq version 2.76` skip to the [configuring Dnsmasq](#configuring-dnsmasq) section.
 
 ## Homebrew
 
 The easiest way to install Dnsmasq is via [Homebrew](https://brew.sh/) - essentially this is a package manager for OS X.
 
-To check if you have Homebrew installed, in Terminal enter this command `brew -v` - if you get a message saying a version e.g. `Homebrew 1.3.6` skip to the [configuring Dnsmasq](#) section.
+To check if you have Homebrew installed, in Terminal enter this command `brew -v` - if you get a message saying a version e.g. `Homebrew 1.3.6` skip to the [configuring Dnsmasq](#configuring-dnsmasq) section.
 
 If you see a message saying `brew: command not found`, you don't have Homebrew installed; run this command in Terminal to install it: `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
 
