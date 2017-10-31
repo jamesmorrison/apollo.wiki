@@ -1,5 +1,3 @@
-# Setting up Dnsmasq for Apollo on OS X
-
 This guide illustrates how to setup and configure Dnsmasq on **OS X** for Apollo.
 
 It is assumed that there is only one instance of Apollo running, this is using the default `10.10.10.10` IP (if you haven't altered the `Vagrantfile` it is), and that you're wanting to use `.dev` for all sites.
