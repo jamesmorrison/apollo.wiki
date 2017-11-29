@@ -40,7 +40,7 @@ One the many, many things that Dnsmasq can do is compare DNS requests against a 
 We'll use this functionality to match any request which ends in .dev and send 127.0.0.1 in response. The Dnsmasq configuration directive to do this is very simple:
 
 ```
-address=/dev/10.10.10.10
+address=/.dev/10.10.10.10
 ```
 **NOTE: You may need to change `dev` and / or `10.10.10.10` if you're doing this for multiple instances of Apollo**
 
